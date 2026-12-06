@@ -451,7 +451,8 @@ function isBucket(value: unknown): boolean {
         bucket !== null &&
         typeof bucket.getWaitMs === 'function' &&
         typeof bucket.reserve === 'function' &&
-        typeof bucket.settle === 'function'
+        typeof bucket.settle === 'function' &&
+        (bucket.subscribe === undefined || typeof bucket.subscribe === 'function')
     );
 }
 

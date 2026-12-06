@@ -87,6 +87,10 @@ describe('checkLimits', () => {
         [{ buckets: 'x' }, 'limits.buckets'],
         [{ buckets: [null] }, 'limits.buckets'],
         [{ buckets: [{}] }, 'limits.buckets'],
+        [
+            { buckets: [{ getWaitMs: () => 0, reserve: () => undefined, settle: () => undefined, subscribe: 123 }] },
+            'limits.buckets',
+        ],
     ])('rejects %p', (value, field) => {
         const error = checkLimits(value);
         expect(error?.code).toBe('INVALID_OPTIONS');

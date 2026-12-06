@@ -6,7 +6,7 @@
 // -------------------------------------------------------------------
 
 export const PACKAGE_NAME = '@smart-science/openalex';
-export const PACKAGE_VERSION = '0.1.0';
+export const PACKAGE_VERSION = '0.2.0';
 export const USER_AGENT = `${PACKAGE_NAME}/${PACKAGE_VERSION}`;
 
 export const API_BASE_URL = 'https://api.openalex.org';

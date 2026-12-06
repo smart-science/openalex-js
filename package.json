@@ -1,6 +1,6 @@
 {
   "name": "@smart-science/openalex",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Resolve a DOI to its full OpenAlex work record — reconstructed abstract, every open-access URL, optional rename map. Never throws.",
   "keywords": [
     "openalex",
@@ -65,7 +65,7 @@
     "prepublishOnly": "bun run check"
   },
   "dependencies": {
-    "smart-limit": "^0.1.0"
+    "smart-limit": "^0.2.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

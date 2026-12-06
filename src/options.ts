@@ -71,7 +71,7 @@ export type PlainOptions<O = DoiCallOptions> = O & {
     readonly rename?: undefined;
 };
 
-/** @deprecated Use BudgetCallOptions or ContentCallOptions. */
+/** @deprecated Use BudgetCallOptions (or a method-specific *CallOptions type). */
 export type CallOptions = Base;
 
 /** @deprecated Use ContentCallOptions. */
@@ -95,7 +95,7 @@ export type FactoryOptions = {
  * **Merged call options**: validated combination of factory and call settings.
  *
  * - `clientSignal`: inherited factory signal, never from call input
- * - `rename`: validated downstream by fetchDoi after DOI validation
+ * - `rename`: validated downstream by lookupOne and lookupBatch
  */
 export type MergedOptions = Omit<FactoryOptions, 'rename'> & {
     readonly clientSignal?: AbortSignal;

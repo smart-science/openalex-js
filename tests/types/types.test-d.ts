@@ -23,6 +23,37 @@ import type {
     XmlContent,
 } from '../../src/content/types.js';
 import type {
+    AbstractInvertedIndex,
+    Apc,
+    Authorship,
+    AuthorshipAffiliation,
+    Award,
+    Biblio,
+    Bucket,
+    CitationNormalizedPercentile,
+    CitedByPercentileYear,
+    Concept,
+    ContentUrls,
+    CountsByYear,
+    DehydratedAuthor,
+    DehydratedInstitution,
+    DehydratedSource,
+    Funder,
+    HasContent,
+    Keyword,
+    MeshTag,
+    OaStatus,
+    OpenAccess,
+    StudyDesign,
+    SustainableDevelopmentGoal,
+    Topic,
+    TopicHierarchyEntry,
+    WorkIds,
+    WorkLocation,
+    WorkType,
+    WorkVolume,
+} from '../../src/index.js';
+import type {
     FetchBudgetErrorCode,
     FetchContentErrorCode,
     FetchDoiErrorCode,
@@ -647,6 +678,38 @@ async function batchTyping(): Promise<void> {
         Equal<typeof factoryMany, BatchResult<WorkData<Renamed<{ ref_id: 'id' }>>, FetchDoiErrorCode>>
     >;
 }
+
+type _PublicWorkAndBucketExports = [
+    Bucket,
+    AbstractInvertedIndex,
+    Apc,
+    Authorship,
+    AuthorshipAffiliation,
+    Award,
+    Biblio,
+    CitationNormalizedPercentile,
+    CitedByPercentileYear,
+    Concept,
+    ContentUrls,
+    CountsByYear,
+    DehydratedAuthor,
+    DehydratedInstitution,
+    DehydratedSource,
+    Funder,
+    HasContent,
+    Keyword,
+    MeshTag,
+    OaStatus,
+    OpenAccess,
+    StudyDesign,
+    SustainableDevelopmentGoal,
+    Topic,
+    TopicHierarchyEntry,
+    WorkIds,
+    WorkLocation,
+    WorkType,
+    WorkVolume,
+];
 
 declare const client: OpenAlex;
 // @ts-expect-error the client object exposes only fetchDoi, fetchWorkById, fetchContent and fetchBudget

@@ -167,7 +167,7 @@ type BatchError = OpenAlexError<BatchErrorCode<LookupErrorCode>>;
  * **Create OpenAlex client**: instantiates pre-configured client instance.
  *
  * - validates options snapshot once at creation
- * - binds API key, timeout, signal, fetchFn, strategy, fallbackOnRateLimit, and rename defaults
+ * - binds API key, timeout, signal, fetchFn, strategy, fallbackOnRateLimit, singleBelow, and rename defaults
  * - creates rate-limited free and paid queues shared by all requests on this client
  * - provides fetchDoi, fetchWorkById, fetchContent, and fetchBudget methods
  * - returns frozen plain object safe for destructuring
@@ -192,6 +192,9 @@ function lookup(
     merged: Result<MergedOptions, 'INVALID_OPTIONS'>,
     queues: RequestQueues,
 ): Promise<LookupResult | BatchResult<LookupData, LookupErrorCode>> {
+    if (!merged.ok) {
+        return Promise.resolve(merged);
+    }
     let inputs: readonly unknown[] | null;
     try {
         // Snapshot: hostile array (revoked Proxy, throwing getter or trap) fails here instead of mid-batch.
@@ -200,9 +203,9 @@ function lookup(
         return Promise.resolve(err(invalidInput(kind, input)));
     }
     if (inputs !== null) {
-        return merged.ok ? lookupBatch(kind, inputs, merged.data, queues) : Promise.resolve(merged);
+        return lookupBatch(kind, inputs, merged.data, queues);
     }
-    return merged.ok ? lookupOne(kind, input, merged.data, queues) : Promise.resolve(merged);
+    return lookupOne(kind, input, merged.data, queues);
 }
 
 async function lookupOne(

@@ -417,7 +417,7 @@ describe('validateRenameMap', () => {
         }
     });
 
-    test('every returned error keeps the uniform six-key shape', () => {
+    test('every returned error keeps the uniform seven-key shape', () => {
         for (const value of [{ x: 'titel' }, { abstract: 'title' }, null]) {
             const error = validateRenameMap(value);
             if (error === null) {

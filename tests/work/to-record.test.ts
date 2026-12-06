@@ -974,7 +974,7 @@ describe('identifier rules', () => {
     test('a numeric ids.pmid is coerced, not discarded', () => {
         expect(toWorkRecord(asWork({ ids: { pmid: 99000001 } })).ids_pmid).toBe('99000001');
         expect(toWorkRecord(asWork({ ids: { pmcid: 9900001 } })).ids_pmcid).toBe('PMC9900001');
-        expect(toWorkRecord(asWork({ ids: { mag: 2159974629 } })).ids_mag).toBe('2159974629');
+        expect(toWorkRecord(asWork({ ids: { mag: 9900000001 } })).ids_mag).toBe('9900000001');
         expect(toWorkRecord(asWork({ ids: { mag: 0 } })).ids_mag).toBeNull();
         expect(toWorkRecord(asWork({ ids: { mag: -1 } })).ids_mag).toBeNull();
     });

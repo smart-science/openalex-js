@@ -462,7 +462,7 @@ describe('createOpenAlex factory', () => {
         }).toThrow();
     });
 
-    test('destructured fetchDoi retains function context', async () => {
+    test('destructured fetchDoi works without `this` binding', async () => {
         const { fn } = await workFetch();
         const { fetchDoi: bound } = createOpenAlex({ fetchFn: fn });
         const result = await bound(DOI);
@@ -894,6 +894,8 @@ describe('fetchDoi never throws for any input', () => {
             const dois = hostile as unknown as string[];
             expect(errorOf(await oa.fetchDoi(dois)).code).toBe('INVALID_DOI');
             expect(errorOf(await oa.fetchWorkById(dois)).code).toBe('INVALID_ID');
+            expect(errorOf(await oa.fetchDoi(dois, { timeoutMs: 0 })).code).toBe('INVALID_OPTIONS');
+            expect(errorOf(await oa.fetchWorkById(dois, { timeoutMs: 0 })).code).toBe('INVALID_OPTIONS');
         }
         expect(calls).toHaveLength(0);
     });

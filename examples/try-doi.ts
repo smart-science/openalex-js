@@ -102,6 +102,7 @@ if (!result.ok) {
     line('fwci', data.fwci);
     line('is_retracted', data.is_retracted);
     line('is_paratext', data.is_paratext);
+    line('is_traditional', data.is_traditional);
     line('is_xpac', data.is_xpac);
     line('primary_topic', data.primary_topic_display_name);
     line('topic_names', [...data.topic_names]);
